@@ -1,0 +1,54 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+#define op ios::sync_with_stdio(false); cin.tie(NULL);
+#define INF 0x3f3f3f3f
+#define int long long
+#define pii pair<int,int>
+#define vi vector<int>
+#define mkp make_pair
+#define f first
+#define s second
+#define endl '\n'
+
+#define dbg(x) cout << #x << " -> " << x << endl;
+#define dbgv(x) cout << #x << endl; for(auto y : x) cout << y << " "; cout << endl;
+#define ALL(x) (x).begin(), (x).end()
+
+const int MAXN = 1e6+5;
+const int MOD = 1e9+7;
+
+signed main() { op
+    int t; cin >> t;
+    while(t--) {
+        int n, x; cin >> n >> x;
+        vi lista(n);
+        function <int(int, int)> calc = [&](int r, int index) -> int {
+            int cont = 0;
+            int ma = 0;
+            int i;
+            for(i = 0; i < index; i++) {
+                ma = max(ma, lista[i]);
+                cont+=ma;
+            }
+            ma = max(ma, x);
+            cont+=ma;
+            for(; i <= r; i++) {
+                ma = max(ma, lista[i]);
+                cont+=ma;
+            }
+            return cont;
+        };
+        vi resp;
+        for(auto &a: lista) cin >> a;
+        for(int i = 0; i < n; i++) {
+            int ans = 0;
+            for(int j = 0; j <= i+1; j++) {
+                ans = max(ans, calc(i, j));
+            }
+            resp.emplace_back(ans);
+        }
+        for(auto a : resp) cout << a << " ";
+        cout << endl;
+    }
+}
